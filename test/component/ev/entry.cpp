@@ -27,7 +27,7 @@
  * forward declarations
  */
 
-static void TEST_getenv(void);
+static void TEST_getenv();
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -58,7 +58,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_getenv(void)
+static void TEST_getenv()
 {
     platformstl::environment_variable_scope scoper_EV1("EV1", "value1");
     platformstl::environment_variable_scope scoper_EV2("EV2", NULL);

@@ -29,11 +29,11 @@
  * forward declarations
  */
 
-static void TEST_RETURN_std_string(void);
-static void TEST_MUTATING_std_string(void);
-static void TEST_MUTATING_CUSTOM_STRING(void);
-static void TEST_MUTATING_simple_string(void);
-static void TEST_MUTATING_static_string(void);
+static void TEST_RETURN_std_string();
+static void TEST_MUTATING_std_string();
+static void TEST_MUTATING_CUSTOM_STRING();
+static void TEST_MUTATING_simple_string();
+static void TEST_MUTATING_static_string();
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -106,7 +106,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_RETURN_std_string(void)
+static void TEST_RETURN_std_string()
 {
     TEST_MS_EQ("0s", diagnosticism::nanoseconds_to_string(0));
     TEST_MS_EQ("0s", diagnosticism::nanoseconds_to_string(0, DIAGNOSTICISM_NS_TO_STRING_F_PLUS));
@@ -118,7 +118,7 @@ static void TEST_RETURN_std_string(void)
     TEST_MS_EQ("70000000s", diagnosticism::nanoseconds_to_string(70000000000000000LL));
 }
 
-static void TEST_MUTATING_std_string(void)
+static void TEST_MUTATING_std_string()
 {
     std::string s("stale");
 
@@ -127,7 +127,7 @@ static void TEST_MUTATING_std_string(void)
     check_mutating(s, 999772000LL, DIAGNOSTICISM_NS_TO_STRING_F_PLUS, "+999.7ms");
 }
 
-static void TEST_MUTATING_CUSTOM_STRING(void)
+static void TEST_MUTATING_CUSTOM_STRING()
 {
     stub_string s;
 
@@ -140,7 +140,7 @@ static void TEST_MUTATING_CUSTOM_STRING(void)
     TEST_MS_EQ("0s", s.inner.c_str());
 }
 
-static void TEST_MUTATING_simple_string(void)
+static void TEST_MUTATING_simple_string()
 {
     stlsoft::simple_string s("stale");
 
@@ -150,7 +150,7 @@ static void TEST_MUTATING_simple_string(void)
     check_mutating(s, 0, DIAGNOSTICISM_NS_TO_STRING_F_PLUS, "0s");
 }
 
-static void TEST_MUTATING_static_string(void)
+static void TEST_MUTATING_static_string()
 {
     stlsoft::basic_static_string<char, DIAGNOSTICISM_NS_TO_STRING_MIN_CCH> s("stale");
 

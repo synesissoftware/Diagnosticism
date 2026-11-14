@@ -27,8 +27,8 @@
  * forward declarations
  */
 
-static void TEST_8(void);
-static void TEST_16(void);
+static void TEST_8();
+static void TEST_16();
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -59,7 +59,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_8(void)
+static void TEST_8()
 {
     TEST_MS_EQ("0.0.0", diagnosticism::calc_version_string(0, 0, 0, 0));
     TEST_MS_EQ("0.0.0.1", diagnosticism::calc_version_string(0, 0, 0, 1));
@@ -79,7 +79,7 @@ static void TEST_8(void)
     TEST_MS_EQ("1.2.3-alpha1", diagnosticism::calc_version_string(0x101, 0x202, 0x303, 0x141));
 }
 
-static void TEST_16(void)
+static void TEST_16()
 {
     TEST_MS_EQ("0.0.0", diagnosticism::calc_version_string_16(0, 0, 0, 0));
     TEST_MS_EQ("0.0.0.1", diagnosticism::calc_version_string_16(0, 0, 0, 1));
